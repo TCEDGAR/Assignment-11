@@ -20,12 +20,26 @@
       <!-- Menu Items Tab -->
       <mat-tab label="Menu">
         <div class="table-section" *ngIf="!isLoading; else loading">
-          <!-- Search Bar -->
-          <mat-form-field appearance="outline" class="search-bar">
-            <mat-label>Search menu items</mat-label>
-            <input matInput placeholder="Type name or category" (input)="applyFilter($event)" />
-            <mat-icon matSuffix>search</mat-icon>
-          </mat-form-field>
+          
+          <!-- Search + Add Button Row -->
+          <div class="search-add-row">
+            <!-- Search Bar -->
+            <mat-form-field appearance="outline" class="search-bar">
+              <mat-label>Search menu items</mat-label>
+              <input
+                matInput
+                placeholder="Type name or category"
+                (input)="applyFilter($event)"
+              />
+              <mat-icon matSuffix>search</mat-icon>
+            </mat-form-field>
+
+            <!-- Add Item Button (moved beside search) -->
+            <button mat-flat-button color="primary" class="add-btn" (click)="openAdd()" aria-label="Add item">
+              <mat-icon>add</mat-icon>
+              Add
+            </button>
+          </div>
 
           <!-- Menu Table -->
           <table mat-table [dataSource]="dataSource" class="full-table elegant-table mat-elevation-z2">
@@ -98,11 +112,6 @@
             <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
             <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
           </table>
-
-          <!-- Add Item Floating Button -->
-          <button mat-fab color="warn" class="add-btn" (click)="openAdd()" aria-label="Add item">
-            <mat-icon>add</mat-icon>
-          </button>
         </div>
 
         <!-- Loading Template -->

@@ -1,7 +1,8 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { FormsModule } from '@angular/forms'; // ✅ needed for [(ngModel)]
+import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule, MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -17,6 +18,7 @@ import { environment } from '../../environments/environments';
   standalone: true,
   imports: [
     CommonModule,
+    FormsModule,            // ✅ added
     ReactiveFormsModule,
     MatDialogModule,
     MatFormFieldModule,
@@ -32,6 +34,7 @@ import { environment } from '../../environments/environments';
 export class AdminEditDialogComponent implements OnInit {
   form: FormGroup;
   categories: any[] = [];
+  searchText: string = '';   // ✅ added
 
   constructor(
     private fb: FormBuilder,
@@ -39,6 +42,7 @@ export class AdminEditDialogComponent implements OnInit {
     private snack: MatSnackBar,
     private http: HttpClient,
     private dialogRef: MatDialogRef<AdminEditDialogComponent>,
+    private dialog: MatDialog,   // ✅ added for opening new dialogs
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
     this.form = this.fb.group({
@@ -88,5 +92,20 @@ export class AdminEditDialogComponent implements OnInit {
 
   close() {
     this.dialogRef.close();
+  }
+
+  // ✅ New methods for Top Bar
+  openAddDialog() {
+    // Example: open a fresh Add dialog
+    this.dialog.open(AdminEditDialogComponent, {
+      width: '600px',
+      data: { mode: 'add', item: {} }
+    });
+  }
+
+  onSearch() {
+    console.log('Searching for:', this.searchText);
+    this.snack.open(`🔍 Searching for "${this.searchText}"`, 'Close', { duration: 2000 });
+    // Later: you can connect this to your backend/API
   }
 }

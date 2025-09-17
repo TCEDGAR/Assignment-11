@@ -25,7 +25,6 @@
   z-index: 1;
 }
 
-/* Floating background elements */
 .admin-background::before {
   content: '';
   position: absolute;
@@ -153,20 +152,28 @@
 }
 
 /* =============================
-   Search box
+   Search + Actions Wrapper
 ============================= */
-.search-wrapper {
+.search-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* ✅ search left, add button right */
   padding: 20px;
+  gap: 20px;
 }
 
+/* =============================
+   Search box
+============================= */
 .elegant-search-box {
+  flex: 1;
   display: flex;
   align-items: center;
   background: rgba(30,41,59,0.8);
   border-radius: 25px;
   padding: 12px 20px;
   color: #fff;
-  margin-bottom: 20px;
+  margin-bottom: 0; /* ✅ removed extra spacing */
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   transition: all 0.3s ease;
@@ -210,7 +217,7 @@
 }
 
 /* =============================
-   Table Styling - UPDATED FOR WHITE TEXT
+   Table Styling
 ============================= */
 .full-table {
   width: 100%;
@@ -260,7 +267,7 @@
 }
 
 /* =============================
-   Chips (Veg/Non-Veg/Status) - UPDATED FOR BETTER CONTRAST
+   Chips
 ============================= */
 .veg-chip, .nonveg-chip, .active-chip, .inactive-chip {
   background-color: rgba(255, 255, 255, 0.15);
@@ -275,29 +282,10 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.veg-chip {
-  color: #bbf7d0;
-  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(22, 163, 74, 0.2));
-  border-color: rgba(34, 197, 94, 0.3);
-}
-
-.nonveg-chip {
-  color: #fecaca;
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.2));
-  border-color: rgba(239, 68, 68, 0.3);
-}
-
-.active-chip {
-  color: #6ee7b7;
-  background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(13, 148, 136, 0.2));
-  border-color: rgba(20, 184, 166, 0.3);
-}
-
-.inactive-chip {
-  color: #fdba74;
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.2));
-  border-color: rgba(245, 158, 11, 0.3);
-}
+.veg-chip { color: #bbf7d0; }
+.nonveg-chip { color: #fecaca; }
+.active-chip { color: #6ee7b7; }
+.inactive-chip { color: #fdba74; }
 
 /* =============================
    Thumbnails
@@ -330,60 +318,36 @@
   backdrop-filter: blur(10px);
 }
 
-.edit-btn {
-  background: rgba(20, 184, 166, 0.2) !important;
-  color: #14b8a6 !important;
-  border: 1px solid rgba(20, 184, 166, 0.3);
-}
-
-.edit-btn:hover {
-  background: rgba(20, 184, 166, 0.3) !important;
-  transform: scale(1.1);
-  box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
-}
-
-.delete-btn {
-  background: rgba(239, 68, 68, 0.2) !important;
-  color: #ef4444 !important;
-  border: 1px solid rgba(239, 68, 68, 0.3);
-}
-
-.delete-btn:hover {
-  background: rgba(239, 68, 68, 0.3) !important;
-  transform: scale(1.1);
-  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
-}
-
 /* =============================
-   Floating Add Button
+   Add Button (top-right)
 ============================= */
 .add-btn {
-  position: fixed;
-  bottom: 40px;
-  right: 40px;
   background: linear-gradient(135deg, #14b8a6, #0d9488) !important;
   color: #fff !important;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
   transition: all 0.3s ease;
-  width: 64px;
-  height: 64px;
-  z-index: 1000;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .add-btn:hover {
-  transform: translateY(-4px) scale(1.1);
-  box-shadow: 0 15px 40px rgba(20,184,166,0.4);
+  transform: scale(1.1);
+  box-shadow: 0 10px 25px rgba(20,184,166,0.4);
   background: linear-gradient(135deg, #0d9488, #0f766e) !important;
 }
 
 .add-btn mat-icon {
-  font-size: 28px;
-  width: 28px;
-  height: 28px;
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
 }
 
 /* =============================
-   Loading Text - UPDATED FOR WHITE TEXT
+   Loading
 ============================= */
 .loading {
   text-align: center;
@@ -395,46 +359,17 @@
 }
 
 /* =============================
-   Responsive Design
+   Responsive
 ============================= */
 @media (max-width: 768px) {
-  .admin-container {
-    padding: 15px;
+  .search-actions { 
+    flex-direction: column; 
+    align-items: stretch; 
   }
-  
-  .admin-toolbar {
-    padding: 0 20px;
-    height: 70px;
-  }
-  
-  .toolbar-title {
-    font-size: 22px;
-  }
-  
-  .full-table {
-    margin: 0 10px;
-    max-width: calc(100% - 20px);
-  }
-  
-  .elegant-search-box {
-    max-width: 100%;
-  }
-  
-  .add-btn {
-    bottom: 20px;
-    right: 20px;
-    width: 56px;
-    height: 56px;
-  }
-  
-  .thumb {
-    width: 45px;
-    height: 45px;
-  }
-  
-  .action-btn {
-    width: 36px;
-    height: 36px;
+  .elegant-search-box { max-width: 100%; }
+  .add-btn { 
+    align-self: flex-end; 
+    margin-top: 10px;
   }
 }
 
@@ -452,7 +387,6 @@
   color: white !important;
 }
 
-/* Tab content styling */
 .mat-mdc-tab-body-content {
   padding: 0;
   background: transparent;
